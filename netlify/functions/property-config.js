@@ -22,6 +22,15 @@ const PROPERTIES = {
     taxLabel:     'Nicaragua IVA',
   },
 
+  // Treehouse (Villa Orquídea) — Redonda Bay, Playa Gigante, Nicaragua
+  '547ee70e-1467-4e57-bf19-5f120bc23058': {
+    name:         'Shankton Treehouse',
+    cleaningFee:  7500,   // TODO(Clifton): confirm — placeholder mirrors Harbour/Tower
+    petFee:       7500,   // $75 per stay
+    taxRate:      15,
+    taxLabel:     'Nicaragua IVA',
+  },
+
   // Peninsula Unit A — Belmont Shore, Long Beach, CA
   'c4a7f5ea-4ad5-4051-91c0-e72573fc21ba': {
     name:            'Shankton Peninsula · Unit A',

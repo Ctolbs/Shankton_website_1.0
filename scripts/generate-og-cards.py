@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import os, subprocess, string
+import os, subprocess, string, sys
 
 ROOT = "/Users/picklerick/shankton-website"
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
@@ -15,6 +15,11 @@ CARDS = [
          tagline="The only home in Gigante with its own sea shelf.",
          specs="3 BR · 3.5 BA · SLEEPS 8 · FROM $325/NIGHT",
          rating="★ 4.87 · 279 REVIEWS · 90% FIVE-STAR"),
+    dict(slug="treehouse", photo="images/nica/treehouse/hero.jpg",
+         eyebrow="REDONDA BAY · PLAYA GIGANTE · NICARAGUA", title="Shankton Treehouse",
+         tagline="On stilts in the canopy. Your own stone plunge pool.",
+         specs="2 KING SUITES · 2 BA · SLEEPS 6 · PETS WELCOME",
+         rating=""),
     dict(slug="peninsula", photo="images/lgb/a/rooftop-full.jpg",
          eyebrow="BELMONT SHORE · LONG BEACH, CA", title="Shankton Peninsula",
          tagline="Two suites. Roof decks. Fifty meters to sand.",
@@ -79,7 +84,11 @@ TPL = string.Template("""<!DOCTYPE html><html><head><meta charset="utf-8"><style
   </div>
 </body></html>""")
 
+ONLY = set(sys.argv[1:])  # optional: regenerate only these slugs, e.g. `generate-og-cards.py treehouse`
+
 for c in CARDS:
+    if ONLY and c["slug"] not in ONLY:
+        continue
     photo_abs = os.path.join(ROOT, c["photo"])
     titlesize = 58 if len(c["title"]) <= 22 else 52
     tagline_html = f'<div class="tagline">{c["tagline"]}</div>' if c["tagline"] else ""

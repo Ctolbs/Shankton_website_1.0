@@ -386,7 +386,7 @@
   // Property name and location
   document.getElementById('conf-property').textContent = property || 'Shankton Properties';
 
-  const isNica = /tower|harbour/i.test(property);
+  const isNica = /tower|harbour|treehouse/i.test(property);
   const isPenin = /peninsula/i.test(property);
   document.getElementById('conf-location').textContent =
     isNica  ? 'Playa Gigante · Nicaragua' :
@@ -452,6 +452,7 @@
   // Back link
   const backLink = document.getElementById('conf-back-property');
   if (isNica && /tower/i.test(property)) backLink.href = '/tower/';
+  else if (isNica && /treehouse/i.test(property)) backLink.href = '/treehouse/';
   else if (isNica) backLink.href = '/harbour/';
   else if (isPenin) backLink.href = '/peninsula/';
   else backLink.style.display = 'none';

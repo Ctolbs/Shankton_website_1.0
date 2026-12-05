@@ -46,6 +46,26 @@ const SHANKTON_PROPERTIES = [
     status: "active"
   },
   {
+    id: "treehouse",
+    name: "Shankton Treehouse",
+    location: "Redonda Bay · Nicaragua",
+    tagline: "On stilts in the canopy above Redonda Bay. Dark timber, shutters open to the breeze, and your own stone plunge pool.",
+    specs: "2 king suites · 2 BA · Sleeps 6",
+    rating: null,   // new listing: no reviews yet; card hides the rating line
+    reviews: null,
+    url: "treehouse/",
+    photos: [
+      "images/nica/treehouse/hero.jpg",
+      "images/nica/treehouse/exterior-canopy.jpg",
+      "images/nica/treehouse/plunge-pool.jpg",
+      "images/nica/treehouse/living-open.jpg",
+      "images/nica/treehouse/bedroom-master.jpg",
+      "images/nica/treehouse/kitchen.jpg",
+    ],
+    gradient: "linear-gradient(160deg,#1A332F 0%,#0d1e1c 100%)",
+    status: "active"
+  },
+  {
     id: "peninsula",
     name: "Shankton Peninsula",
     location: "Belmont Shore · Long Beach",
@@ -125,9 +145,9 @@ const SHANKTON_PROPERTIES = [
         <div class="property-card-meta">
           <div>
             <div class="property-specs">${p.specs}</div>
-            <div class="property-card-rating" style="margin-top:4px;">
+            ${p.rating ? `<div class="property-card-rating" style="margin-top:4px;">
               <span class="star">★</span> ${p.rating} · ${p.reviews} reviews
-            </div>
+            </div>` : ''}
           </div>
           <span class="property-card-link">Photos &amp; book <span>→</span></span>
         </div>
