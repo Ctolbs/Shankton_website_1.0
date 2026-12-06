@@ -1,4 +1,5 @@
 const Stripe = require('stripe');
+const { saveShortLink } = require('./paylink-store');
 const { PROPERTIES } = require('./property-config');
 
 exports.handler = async (event) => {
@@ -48,15 +49,16 @@ exports.handler = async (event) => {
     return { statusCode: 400, body: JSON.stringify({ error: 'Invalid amount' }) };
   }
 
-  let session;
+  let session, params;
   try {
-    session = await stripe.checkout.sessions.create({
+    params = {
       ...(email ? { customer_email: email } : {}),
       line_items: [{
         price_data: {
           currency: 'usd',
           product_data: {
             name: cfg.name,
+            ...(cfg.image ? { images: [siteUrl + cfg.image] } : {}),
             description: `${nights} night${nights !== 1 ? 's' : ''} · ${checkin} → ${checkout} · ${guestCount} guest${guestCount !== 1 ? 's' : ''}`,
           },
           unit_amount: totalCents,
@@ -83,11 +85,18 @@ exports.handler = async (event) => {
         pet_fee_cents:      '0',
         tax_cents:          '0',
       },
-    });
+    };
+    session = await stripe.checkout.sessions.create(params);
   } catch (err) {
     console.error('Stripe error:', err.message);
     return { statusCode: 502, body: JSON.stringify({ error: 'Payment setup failed' }) };
   }
+
+  // Short, branded link (shankton.com/pay/ABC123). It forwards to Stripe and makes a fresh checkout
+  // if the 24h Stripe session has expired. Falls back to the raw Stripe URL if storage is unavailable.
+  let payUrl = session.url;
+  try { payUrl = await saveShortLink(event, { params, session_id: session.id, url: session.url, siteUrl }); }
+  catch (err) { console.error('Short link failed, using Stripe URL:', err.message); }
 
   // Send payment request email to guest
   const resendKey = process.env.RESEND_API_KEY;
@@ -98,7 +107,7 @@ exports.handler = async (event) => {
       checkin, checkout, nights, guests: guestCount,
       amount_cents: totalCents,
       note,
-      payment_url: session.url,
+      payment_url: payUrl,
       existing_reservation: existingReservation,
     });
   }
@@ -108,7 +117,7 @@ exports.handler = async (event) => {
   return {
     statusCode: 200,
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ url: session.url }),
+    body: JSON.stringify({ url: payUrl, stripe_url: session.url }),
   };
 };
 

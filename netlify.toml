@@ -28,6 +28,13 @@
   status = 301
   force = true
 
+# Short guest pay links: shankton.com/pay/ABC123 -> Stripe Checkout (netlify/functions/pay.js)
+[[redirects]]
+  from = "/pay/:code"
+  to = "/.netlify/functions/pay?code=:code"
+  status = 200
+  force = true
+
 [[redirects]]
   from = "/booking-success"
   to = "/booking-success.html"

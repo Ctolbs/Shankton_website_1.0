@@ -6,6 +6,7 @@ const PROPERTIES = {
   // Harbour — Playa Gigante, Nicaragua
   'c14d1f89-cbac-499c-a4aa-f2b0e8f2278e': {
     name:         'Shankton Harbour',
+    image:        '/images/nica/harbour/hero.jpg',
     cleaningFee:  7500,   // cents
     petFee:       6000,
     taxRate:      15,     // percent — Nicaragua IVA
@@ -16,6 +17,7 @@ const PROPERTIES = {
   // Tower — Playa Gigante, Nicaragua
   '9c4ac1ba-6bc9-40b6-9f8e-0d6d18ea39e5': {
     name:         'Shankton Tower',
+    image:        '/images/nica/tower/hero.jpg',
     cleaningFee:  7500,
     petFee:       6000,
     taxRate:      15,
@@ -25,6 +27,7 @@ const PROPERTIES = {
   // Treehouse (Villa Orquídea) — Redonda Bay, Playa Gigante, Nicaragua
   '547ee70e-1467-4e57-bf19-5f120bc23058': {
     name:         'Shankton Treehouse',
+    image:        '/images/nica/treehouse/hero.jpg',
     cleaningFee:  7500,   // TODO(Clifton): confirm — placeholder mirrors Harbour/Tower
     petFee:       7500,   // $75 per stay
     taxRate:      15,
