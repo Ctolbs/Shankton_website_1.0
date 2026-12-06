@@ -7,7 +7,10 @@ const { store, ALPHABET } = require('./paylink-store');
 const MAX_AGE_MS = 14 * 24 * 60 * 60 * 1000;
 
 exports.handler = async (event) => {
-  const code = String((event.queryStringParameters || {}).code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  // /pay/ABC123 arrives via a rewrite: read the code from the path (query placeholders aren't always passed).
+  const fromPath = String(event.rawUrl || event.path || '').split('?')[0].split('/').filter(Boolean).pop();
+  const raw = (event.queryStringParameters || {}).code || (fromPath && fromPath !== 'pay' ? fromPath : '');
+  const code = String(raw).toUpperCase().replace(/[^A-Z0-9]/g, '');
   if (!code || code.length > 12 || [...code].some(c => !ALPHABET.includes(c))) return page(404, notFound());
 
   let s, rec;

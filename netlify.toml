@@ -31,7 +31,7 @@
 # Short guest pay links: shankton.com/pay/ABC123 -> Stripe Checkout (netlify/functions/pay.js)
 [[redirects]]
   from = "/pay/:code"
-  to = "/.netlify/functions/pay?code=:code"
+  to = "/.netlify/functions/pay/:code"
   status = 200
   force = true
 
