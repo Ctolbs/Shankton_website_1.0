@@ -123,7 +123,7 @@ async function sendPaymentReceivedNotice(d) {
       body: JSON.stringify({
         from: 'Shankton Booking System <contact@shankton.com>',
         to: 'contact@shankton.com',
-        reply_to: d.email,
+        ...(d.email ? { reply_to: d.email } : {}),
         subject: `Payment received · ${d.property_name} · ${d.checkin} · ${fmt(d.price_cents)}`,
         html,
       }),
@@ -166,7 +166,7 @@ async function sendOpsAlert(d) {
       body: JSON.stringify({
         from: 'Shankton Booking System <contact@shankton.com>',
         to: 'contact@shankton.com',
-        reply_to: d.email,
+        ...(d.email ? { reply_to: d.email } : {}),
         subject: `⚠️ ACTION NEEDED — paid but no reservation · ${d.property_name} · ${d.checkin}`,
         html,
       }),

@@ -25,7 +25,8 @@ exports.handler = async (event) => {
   // webhook must not create a second reservation in Hospitable.
   const existingReservation = body.existing_reservation === true;
 
-  if (!property_id || !checkin || !checkout || !email || !first_name || !last_name || !amount_cents) {
+  // email is optional: Booking.com often hides it; Playa then sends the link through the booking thread.
+  if (!property_id || !checkin || !checkout || !first_name || !last_name || !amount_cents) {
     return { statusCode: 400, body: JSON.stringify({ error: 'Missing required fields' }) };
   }
 
@@ -50,7 +51,7 @@ exports.handler = async (event) => {
   let session;
   try {
     session = await stripe.checkout.sessions.create({
-      customer_email: email,
+      ...(email ? { customer_email: email } : {}),
       line_items: [{
         price_data: {
           currency: 'usd',
@@ -73,7 +74,7 @@ exports.handler = async (event) => {
         guests:             String(guestCount),
         first_name,
         last_name,
-        email,
+        email:              email || '',
         phone:              phone || '',
         nights:             String(nights),
         payment_type:       existingReservation ? 'existing_reservation' : 'new_booking',
@@ -90,7 +91,7 @@ exports.handler = async (event) => {
 
   // Send payment request email to guest
   const resendKey = process.env.RESEND_API_KEY;
-  if (resendKey) {
+  if (resendKey && email) {
     await sendPaymentEmail({
       first_name, last_name, email,
       property_name: cfg.name,
@@ -102,7 +103,7 @@ exports.handler = async (event) => {
     });
   }
 
-  console.log(`Pay link sent: ${email} · ${cfg.name} · ${checkin}→${checkout} · $${(totalCents/100).toFixed(2)}`);
+  console.log(`Pay link sent: ${email || '(no email, link returned to Playa)'} · ${cfg.name} · ${checkin}→${checkout} · $${(totalCents/100).toFixed(2)}`);
 
   return {
     statusCode: 200,
