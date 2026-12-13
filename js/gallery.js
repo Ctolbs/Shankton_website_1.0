@@ -6,6 +6,7 @@
   const images = cells.map(cell => {
     const bg = cell.querySelector('.gallery-cell-bg');
     if (!bg) return null;
+    if (bg.tagName === 'IMG') return bg.getAttribute('src');  // 12/13/2026: gallery cells are real <img> tags (indexable)
     const m  = bg.style.backgroundImage.match(/url\(['"]?([^'"]+)['"]?\)/);
     return m ? m[1] : null;
   }).filter(Boolean);
