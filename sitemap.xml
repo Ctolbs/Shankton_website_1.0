@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.shankton.com/</loc>
     <lastmod>2026-09-24</lastmod>
@@ -8,27 +8,126 @@
   </url>
   <url>
     <loc>https://www.shankton.com/harbour/</loc>
-    <lastmod>2026-09-20</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <image:image><image:loc>https://www.shankton.com/images/nica/harbour-deck.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/harbour/hero.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/harbour/pool.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/harbour-balcony.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/harbour/bedroom.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/harbour/dining.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/harbour/kitchen.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/shared/beach.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/shared/yoga.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/shared/aqua-beach-restaurant.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/shared/aqua-restaurant-interior.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/shared/aqua-yoga-pavilion.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/harbour/pool-chairs-sunny.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/harbour/pool-reflection.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/harbour/dining-ocean-view.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/harbour/deck-table-cove.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/harbour/deck-cove-sunny.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/harbour/deck-wide.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/harbour/living-room.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/harbour/bedroom-art.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.shankton.com/tower/</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <image:image><image:loc>https://www.shankton.com/images/nica/tower/pool-terrace-view.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/tower/hero.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/tower/exterior-cliff.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/tower-sunset.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/tower/living-ocean-doors.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/tower/ocean-view.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/tower/deck.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/tower/living-tribal-art.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/tower/great-room-open.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/tower/pool-infinity.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/tower/balcony-ocean.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/tower/terrace-covered-lounge.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/tower/kitchen-island.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/tower/kitchen-dining.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/tower/dining-grill-view.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/tower/master-bedroom.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/tower/bedroom-headboard.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/tower/bedroom.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/tower/beach-cove.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/shared/yoga.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/shared/aqua-beach-restaurant.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/shared/aqua-restaurant-interior.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/shared/aqua-yoga-pavilion.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.shankton.com/treehouse/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <image:image><image:loc>https://www.shankton.com/images/nica/treehouse/v2/01-plunge-pool-deck.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/treehouse/v2/02-plunge-pool-forest.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/treehouse/v2/03-treehouse-and-pool.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/treehouse/v2/04-deck-lounge-open-doors.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/treehouse/v2/05-treehouse-exterior.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/treehouse/v2/06-living-room-sleeper-sofa.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/treehouse/v2/07-sleeper-sofa-made-up.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/treehouse/v2/08-sleeper-sofa-bed-living-room.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/treehouse/v2/09-sleeper-sofa-bed-detail.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/treehouse/v2/10-living-room-wide.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/treehouse/v2/11-dining-and-stairs.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/treehouse/v2/12-dining-deck-doors.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/treehouse/v2/13-kitchen.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/treehouse/v2/15-kitchen-dining-bar.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/treehouse/v2/17-bedroom-1-balcony.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/treehouse/v2/18-bedroom-1-forest-doors.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/treehouse/v2/19-bedroom-1-forest-window.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/treehouse/v2/20-bedroom-2.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/treehouse/v2/21-bedroom-2-king.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/treehouse/v2/22-bedroom-2-angle.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/treehouse/v2/23-bedroom-3.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/treehouse/v2/24-bedroom-3-king.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/treehouse/v2/25-bedroom-3-angle.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/treehouse/v2/26-bathroom-shower.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/treehouse/v2/27-bathroom-vanity.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/treehouse/v2/28-rain-shower.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/treehouse/v2/29-grill-deck.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/treehouse/v2/30-grill-deck-lounge.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/shared/aqua-beach-restaurant.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/shared/aqua-restaurant-interior.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/nica/shared/aqua-yoga-pavilion.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.shankton.com/peninsula/</loc>
-    <lastmod>2026-09-20</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <image:image><image:loc>https://www.shankton.com/images/lgb/a/rooftop-full.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/lgb/a/rooftop-lights.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/lgb/a/rooftop-bay-sofa.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/lgb/a/rooftop-lounge.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/lgb/rooftop-bay.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/lgb/a/rooftop-bay-view.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/lgb/a/rooftop-skyline.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/lgb/rooftop-palms.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/lgb/a/rooftop-portrait.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/lgb/a/rooftop-lounge2.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/lgb/a/rooftop-lounge3.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/lgb/a/rooftop-garden.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/lgb/a/rooftop.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/lgb/kitchen-living.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/lgb/a/living.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/lgb/bedroom-art.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/lgb/a/bedroom1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/lgb/a/bedroom2.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/lgb/a/bathroom.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/lgb/a/dining.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/lgb/garage.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/lgb/exterior-garden.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/lgb/exterior-building.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/lgb/area/bay-calm.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.shankton.com/images/lgb/area/bay-pier.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.shankton.com/nicaragua/</loc>
