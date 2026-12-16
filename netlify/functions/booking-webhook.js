@@ -25,7 +25,15 @@ exports.handler = async (event) => {
     checkin, checkout, guests,
     first_name, last_name, email, phone, nights,
     price_cents, cleaning_fee_cents, pet_fee_cents, tax_cents,
-  } = session.metadata;
+  } = session.metadata || {};
+
+  // Payments that aren't site bookings (manual Stripe payment links, invoices such
+  // as the LA28 deposit) carry no booking metadata. Don't treat them as a failed
+  // booking: that sent a false "paid but no reservation · undefined" alert 12/16/2026.
+  if (!property_id && (session.metadata || {}).payment_type !== 'existing_reservation') {
+    console.log(`Non-booking payment ignored: ${session.id} · ${session.amount_total} ${session.currency}`);
+    return { statusCode: 200, body: 'OK' };
+  }
 
   console.log(`Booking paid: ${email} · ${property_name} · ${checkin}→${checkout}`);
 
