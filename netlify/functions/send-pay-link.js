@@ -93,7 +93,7 @@ exports.handler = async (event) => {
   }
 
   // Short, branded link (shankton.com/pay/ABC123). It forwards to Stripe and makes a fresh checkout
-  // if the 24h Stripe session has expired. Falls back to the raw Stripe URL if storage is unavailable.
+  // if the 24h Stripe session has expired (link lives until check-out for existing stays). Falls back to the raw Stripe URL if storage is unavailable.
   let payUrl = session.url;
   try { payUrl = await saveShortLink(event, { params, session_id: session.id, url: session.url, siteUrl }); }
   catch (err) { console.error('Short link failed, using Stripe URL:', err.message); }
@@ -210,7 +210,7 @@ async function sendPaymentEmail(d) {
         <a href="${d.payment_url}" style="display:block;background:#1A332F;color:#f5f1e8;text-decoration:none;font-size:15px;font-weight:700;letter-spacing:1px;padding:18px 32px;border-radius:4px;text-align:center;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;">Pay ${fmt(d.amount_cents)} · Complete Booking →</a>
       </td></tr>
       <tr><td align="center" style="padding-top:10px;">
-        <p style="margin:0;font-size:12px;color:#aaa;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;">🔒 Secured by Stripe · Link expires in 24 hours</p>
+        <p style="margin:0;font-size:12px;color:#aaa;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;">🔒 Secured by Stripe · ${d.existing_reservation ? 'Link stays active until your stay' : 'Link stays active for 14 days'}</p>
       </td></tr>
     </table>
   </td></tr>

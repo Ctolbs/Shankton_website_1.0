@@ -1,6 +1,6 @@
 // GET /pay/:code -> forwards the guest to their Stripe Checkout.
 // Paid already: a thank-you page. Stripe session expired (24h): a fresh session with the same
-// details, for up to 14 days after the link was made. After that: a friendly "ask us" page.
+// details. Existing reservations: active until check-out day. New bookings: 14 days. After that: a friendly "ask us" page.
 const Stripe = require('stripe');
 const { store, ALPHABET } = require('./paylink-store');
 
@@ -22,6 +22,9 @@ exports.handler = async (event) => {
     return page(503, message('Something went wrong', 'Please try the link again in a minute, or reply to our message and we\'ll help.'));
   }
   if (!rec) return page(404, notFound());
+  if (rec.cancelled) {
+    return page(410, message('This booking was cancelled', 'There is nothing to pay. If that\'s a mistake, just reply to our message and we\'ll sort it out.'));
+  }
 
   const stripe = Stripe(process.env.STRIPE_SECRET_KEY);
   try {
@@ -32,7 +35,7 @@ exports.handler = async (event) => {
     if (session.status === 'open') return redirect(session.url);
 
     // Expired: make a fresh session with the same details while the link is still young.
-    if (Date.now() - rec.created > MAX_AGE_MS) {
+    if (Date.now() > linkExpiry(rec)) {
       return page(410, message('This link has expired', 'Just reply to our message and we\'ll send you a fresh one.'));
     }
     const fresh = await stripe.checkout.sessions.create(rec.params);
@@ -43,6 +46,15 @@ exports.handler = async (event) => {
     return page(502, message('Something went wrong', 'Please try the link again in a minute, or reply to our message and we\'ll help.'));
   }
 };
+
+// Existing reservations stay payable until the end of check-out day (or 14 days, if later).
+function linkExpiry(rec) {
+  const base = rec.created + MAX_AGE_MS;
+  const md = (rec.params && rec.params.metadata) || {};
+  if (md.payment_type !== 'existing_reservation' || !md.checkout) return base;
+  const end = Date.parse(md.checkout + 'T23:59:59-06:00');
+  return isNaN(end) ? base : Math.max(base, end);
+}
 
 function redirect(url) {
   return { statusCode: 302, headers: { Location: url, 'Cache-Control': 'no-store' }, body: '' };
