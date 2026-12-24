@@ -2321,3 +2321,7 @@ img.gallery-cell-bg { display: block; position: absolute; inset: 0; object-fit: 
 }
 .sb-sheet-cta:hover { background: var(--tide); }
 
+
+/* Guide booking box: the default primary button is the same green as the box */
+.guide-cta .btn-primary { background: var(--bone); color: var(--emerald); border-color: var(--bone); }
+.guide-cta .btn-primary:hover { background: var(--sand); color: var(--obsidian); border-color: var(--sand); }
