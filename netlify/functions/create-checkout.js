@@ -1,5 +1,5 @@
 const Stripe = require('stripe');
-const { PROPERTIES, extraGuestCents } = require('./property-config');
+const { PROPERTIES, extraGuestCents, nightsCents } = require('./property-config');
 
 exports.handler = async (event) => {
   if (event.httpMethod !== 'POST') return { statusCode: 405, body: 'Method not allowed' };
@@ -74,7 +74,7 @@ exports.handler = async (event) => {
       const priceData = await priceRes.json();
       priceDays = (priceData.data?.days || []).filter(d => d.date !== checkout);
     }
-    priceCents = priceDays.reduce((sum, d) => sum + d.price.amount, 0);
+    priceCents = nightsCents(cfg, priceDays);
     extraCents = extraGuestCents(cfg, guestCount, stayNights.length);
   } catch (err) {
     console.error('Availability/price fetch error:', err.message);

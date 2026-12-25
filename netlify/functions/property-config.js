@@ -6,6 +6,8 @@ const PROPERTIES = {
   // Harbour — Playa Gigante, Nicaragua
   'c14d1f89-cbac-499c-a4aa-f2b0e8f2278e': {
     name:         'Shankton Harbour',
+    directOff:    9,      // percent off the calendar rate: about 5% under refundable Airbnb after tax
+    weeklyOff:    17,     // percent off stays of 7+ nights, matches Airbnb's weekly discount
     maxGuests:    8,
     extraGuestFee: 2500,  // cents per guest per night, $5 under Airbnb
     image:        '/images/nica/harbour/hero.jpg',
@@ -31,6 +33,8 @@ const PROPERTIES = {
   // Treehouse (Villa Orquídea) — Redonda Bay, Playa Gigante, Nicaragua
   '547ee70e-1467-4e57-bf19-5f120bc23058': {
     name:         'Shankton Treehouse',
+    directOff:    9,      // percent off the calendar rate: about 5% under refundable Airbnb after tax
+    weeklyOff:    15,     // percent off stays of 7+ nights, matches Airbnb's weekly discount
     maxGuests:    6,
     extraGuestFee: 2500,  // cents per guest per night, $5 under Airbnb
     image:        '/images/nica/treehouse/hero.jpg',
@@ -71,4 +75,12 @@ function extraGuestCents(cfg, guests, nights) {
   return Math.max(0, guests - GUESTS_INCLUDED) * nights * (cfg.extraGuestFee || 0);
 }
 
-module.exports = { PROPERTIES, GUESTS_INCLUDED, extraGuestCents };
+// Direct price for the nights, from Hospitable calendar days.
+// Quote and checkout both use this, so they always match.
+function nightsCents(cfg, days) {
+  const calendar = days.reduce((sum, d) => sum + d.price.amount, 0);
+  const weekly = days.length >= 7 ? (cfg.weeklyOff || 0) : 0;
+  return Math.round(calendar * (100 - (cfg.directOff || 0)) * (100 - weekly) / 1000000) * 100;  // whole dollars
+}
+
+module.exports = { PROPERTIES, GUESTS_INCLUDED, extraGuestCents, nightsCents };

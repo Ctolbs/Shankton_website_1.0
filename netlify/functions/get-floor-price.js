@@ -1,4 +1,4 @@
-const { PROPERTIES } = require('./property-config');
+const { PROPERTIES, nightsCents } = require('./property-config');
 
 exports.handler = async (event) => {
   if (event.httpMethod !== 'GET') return { statusCode: 405, body: 'Method not allowed' };
@@ -40,7 +40,7 @@ exports.handler = async (event) => {
       };
     }
 
-    const floorCents = Math.min(...availDays.map(d => d.price.amount));
+    const floorCents = Math.min(...availDays.map(d => nightsCents(cfg, [d])));
 
     return {
       statusCode: 200,

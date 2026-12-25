@@ -1,4 +1,4 @@
-const { PROPERTIES, GUESTS_INCLUDED } = require('./property-config');
+const { PROPERTIES, GUESTS_INCLUDED, nightsCents } = require('./property-config');
 
 exports.handler = async (event) => {
   if (event.httpMethod !== 'GET') return { statusCode: 405, body: 'Method not allowed' };
@@ -86,7 +86,7 @@ exports.handler = async (event) => {
 
   // Sum per-night prices (in cents) — uses priceDays which may come from a
   // separate direct-rate property (see pricing_id above)
-  const priceCents = priceDays.reduce((sum, d) => sum + d.price.amount, 0);
+  const priceCents = nightsCents(PROPERTIES[property_id], priceDays);
 
   return {
     statusCode: 200,
