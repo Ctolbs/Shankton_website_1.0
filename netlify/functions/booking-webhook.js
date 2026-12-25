@@ -24,7 +24,7 @@ exports.handler = async (event) => {
     property_id, property_name,
     checkin, checkout, guests,
     first_name, last_name, email, phone, nights,
-    price_cents, cleaning_fee_cents, pet_fee_cents, tax_cents,
+    price_cents, extra_guest_cents, cleaning_fee_cents, pet_fee_cents, tax_cents,
   } = session.metadata || {};
 
   // Payments that aren't site bookings (manual Stripe payment links, invoices such
@@ -71,7 +71,8 @@ exports.handler = async (event) => {
         },
         financials: {
           currency:           'USD',
-          accommodation:      parseInt(price_cents        || '0', 10),
+          // Extra-guest fee is included here so the reservation total matches what was paid.
+          accommodation:      parseInt(price_cents || '0', 10) + parseInt(extra_guest_cents || '0', 10),
           cleaning_fee:       parseInt(cleaning_fee_cents || '0', 10),
           pet_fee:            parseInt(pet_fee_cents      || '0', 10),
           pass_through_taxes: parseInt(tax_cents          || '0', 10),
@@ -89,7 +90,7 @@ exports.handler = async (event) => {
     console.log('Hospitable reservation created:', JSON.stringify(result));
     // Guest confirmation only goes out once the reservation actually exists.
     await sendConfirmationEmail({ first_name, last_name, email, property_name, checkin, checkout, nights, guests,
-      price_cents, cleaning_fee_cents, pet_fee_cents, tax_cents, session_id: session.id });
+      price_cents, extra_guest_cents, cleaning_fee_cents, pet_fee_cents, tax_cents, session_id: session.id });
   } else {
     // Card was charged but no reservation was created. Do NOT send a "confirmed"
     // email — alert ops to create the reservation manually and follow up with the guest.
@@ -100,7 +101,7 @@ exports.handler = async (event) => {
     console.error('Property:', property_id, property_name);
     console.error('Hospitable error:', JSON.stringify(result || {}));
     await sendOpsAlert({ first_name, last_name, email, phone, property_name, property_id,
-      checkin, checkout, nights, guests, price_cents, cleaning_fee_cents, pet_fee_cents, tax_cents,
+      checkin, checkout, nights, guests, price_cents, extra_guest_cents, cleaning_fee_cents, pet_fee_cents, tax_cents,
       session_id: session.id, error: result });
   }
 
@@ -149,7 +150,7 @@ async function sendOpsAlert(d) {
   if (!resendKey) { console.warn('RESEND_API_KEY not set — skipping ops alert'); return; }
   const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const fmt = cents => '$' + (parseInt(cents || '0', 10) / 100).toFixed(2);
-  const total = parseInt(d.price_cents||0) + parseInt(d.cleaning_fee_cents||0) + parseInt(d.pet_fee_cents||0) + parseInt(d.tax_cents||0);
+  const total = parseInt(d.price_cents||0) + parseInt(d.extra_guest_cents||0) + parseInt(d.cleaning_fee_cents||0) + parseInt(d.pet_fee_cents||0) + parseInt(d.tax_cents||0);
   const ref = 'SH-' + (d.session_id || '').replace(/^cs_(test_|live_)/, '').slice(0, 8).toUpperCase();
   const html = `<div style="font-family:Helvetica,Arial,sans-serif;font-size:14px;color:#222;line-height:1.6;">
     <h2 style="color:#b94040;margin:0 0 8px;">⚠️ Paid booking — reservation NOT created</h2>
@@ -212,10 +213,13 @@ async function sendConfirmationEmail(d) {
   const ci  = dateParts(d.checkin);
   const co  = dateParts(d.checkout);
   const ref = 'SH-' + (d.session_id || '').replace(/^cs_(test_|live_)/, '').slice(0, 8).toUpperCase();
-  const total = parseInt(d.price_cents||0) + parseInt(d.cleaning_fee_cents||0) + parseInt(d.pet_fee_cents||0) + parseInt(d.tax_cents||0);
+  const total = parseInt(d.price_cents||0) + parseInt(d.extra_guest_cents||0) + parseInt(d.cleaning_fee_cents||0) + parseInt(d.pet_fee_cents||0) + parseInt(d.tax_cents||0);
 
   const cleaningRow = parseInt(d.cleaning_fee_cents || '0') > 0
     ? `<tr><td style="padding:9px 0;color:#666;font-size:14px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;">Cleaning fee</td><td align="right" style="padding:9px 0;font-size:14px;color:#333;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;">${fmt(d.cleaning_fee_cents)}</td></tr>`
+    : '';
+  const extraRow = parseInt(d.extra_guest_cents || '0') > 0
+    ? `<tr><td style="padding:9px 0;color:#666;font-size:14px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;">Extra guests</td><td align="right" style="padding:9px 0;font-size:14px;color:#333;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;">${fmt(d.extra_guest_cents)}</td></tr>`
     : '';
   const petRow = parseInt(d.pet_fee_cents || '0') > 0
     ? `<tr><td style="padding:9px 0;color:#666;font-size:14px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;">Pet fee</td><td align="right" style="padding:9px 0;font-size:14px;color:#333;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;">${fmt(d.pet_fee_cents)}</td></tr>`
@@ -282,7 +286,7 @@ async function sendConfirmationEmail(d) {
     <p style="margin:0 0 10px;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#aaa;font-weight:600;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;">Payment summary</p>
     <table width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid #e8e4dc;">
       <tr><td style="padding:9px 0;color:#666;font-size:14px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;">Accommodation (${d.nights} night${parseInt(d.nights)!==1?'s':''})</td><td align="right" style="padding:9px 0;font-size:14px;color:#333;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;">${fmt(d.price_cents)}</td></tr>
-      ${cleaningRow}
+      ${extraRow}${cleaningRow}
       ${petRow}
       ${taxRow}
       <tr><td style="padding:14px 0 32px;border-top:2px solid #1A332F;font-weight:700;color:#1A332F;font-size:16px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;">Total charged</td><td align="right" style="padding:14px 0 32px;border-top:2px solid #1A332F;font-weight:700;color:#1A332F;font-size:16px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;">${fmt(total)}</td></tr>

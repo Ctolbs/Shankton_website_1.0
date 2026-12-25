@@ -38,6 +38,8 @@
       guestSel.appendChild(o);
     }
 
+    guestSel.addEventListener('change', checkAvail);
+
     // Pet fee checkbox
     if (cfg.petFee) {
       const petDiv = document.createElement('div');
@@ -414,7 +416,10 @@
         const cleaningDollars = cfg.cleaningFee / 100;
         const petCheck    = document.getElementById(pfx + 'bc-pet');
         const petDollars  = (petCheck && petCheck.checked) ? cfg.petFee / 100 : 0;
-        const subtotal    = data.price_dollars + cleaningDollars + petDollars;
+        const extraGuests  = Math.max(0, parseInt(guestSel.value, 10) - data.guests_included);
+        const extraFee     = data.extra_guest_fee_cents / 100;
+        const extraDollars = extraGuests * extraFee * data.nights;
+        const subtotal    = data.price_dollars + extraDollars + cleaningDollars + petDollars;
         const taxDollars  = cfg.taxRate  ? Math.round(subtotal * cfg.taxRate / 100 * 100) / 100
                           : cfg.taxFlat ? cfg.taxFlat / 100
                           : 0;
@@ -426,6 +431,7 @@
 
         $('bc-breakdown').innerHTML = `
           <div class="bc-price-row"><span>${data.nights} nights (avg ${fmt(avgNightly)}/night)</span><span>${fmt(data.price_dollars)}</span></div>
+          ${extraDollars ? `<div class="bc-price-row"><span>${extraGuests} extra guest${extraGuests > 1 ? 's' : ''} (${fmt(extraFee)} each per night)</span><span>${fmt(extraDollars)}</span></div>` : ''}
           <div class="bc-price-row"><span>Cleaning fee</span><span>${fmt(cleaningDollars)}</span></div>
           ${petDollars ? `<div class="bc-price-row"><span>Pet fee</span><span>${fmt(petDollars)}</span></div>` : ''}
           ${taxDollars ? `<div class="bc-price-row"><span>${cfg.taxLabel || 'Taxes &amp; fees'}</span><span>${fmt(taxDollars)}</span></div><p class="bc-tax-note">Collected and remitted per local law</p>` : ''}

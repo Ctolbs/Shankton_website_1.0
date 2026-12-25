@@ -1,4 +1,4 @@
-const { PROPERTIES } = require('./property-config');
+const { PROPERTIES, GUESTS_INCLUDED } = require('./property-config');
 
 exports.handler = async (event) => {
   if (event.httpMethod !== 'GET') return { statusCode: 405, body: 'Method not allowed' };
@@ -97,6 +97,8 @@ exports.handler = async (event) => {
       min_stay: minStay,
       price_cents: priceCents,
       price_dollars: priceCents / 100,
+      guests_included: GUESTS_INCLUDED,
+      extra_guest_fee_cents: PROPERTIES[property_id].extraGuestFee || 0,
       nights_detail: stayNights.map(d => ({ date: d.date, amount: d.price.amount })),
     }),
   };

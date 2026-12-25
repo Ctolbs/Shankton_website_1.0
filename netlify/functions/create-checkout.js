@@ -1,5 +1,5 @@
 const Stripe = require('stripe');
-const { PROPERTIES } = require('./property-config');
+const { PROPERTIES, extraGuestCents } = require('./property-config');
 
 exports.handler = async (event) => {
   if (event.httpMethod !== 'POST') return { statusCode: 405, body: 'Method not allowed' };
@@ -33,13 +33,18 @@ exports.handler = async (event) => {
     return { statusCode: 400, body: JSON.stringify({ error: 'Unknown property' }) };
   }
 
+  const guestCount = Number(guests);
+  if (!Number.isInteger(guestCount) || guestCount < 1 || guestCount > cfg.maxGuests) {
+    return { statusCode: 400, body: JSON.stringify({ error: 'Invalid guest count' }) };
+  }
+
   // Re-verify availability AND price server-side against Hospitable — never trust the client.
   const token = process.env.HOSPITABLE_TOKEN;
   const headers = { Authorization: `Bearer ${token}`, Accept: 'application/json' };
   const calUrl = id => `https://public.api.hospitable.com/v2/properties/${id}/calendar?start_date=${checkin}&end_date=${checkout}`;
   const pricingId = cfg.pricingPropertyId || property_id;
 
-  let priceCents;
+  let priceCents, extraCents;
   try {
     // Availability: always the actual property being booked
     const availRes = await fetch(calUrl(property_id), { headers });
@@ -70,6 +75,7 @@ exports.handler = async (event) => {
       priceDays = (priceData.data?.days || []).filter(d => d.date !== checkout);
     }
     priceCents = priceDays.reduce((sum, d) => sum + d.price.amount, 0);
+    extraCents = extraGuestCents(cfg, guestCount, stayNights.length);
   } catch (err) {
     console.error('Availability/price fetch error:', err.message);
     return { statusCode: 502, body: JSON.stringify({ error: 'Could not verify availability' }) };
@@ -78,7 +84,7 @@ exports.handler = async (event) => {
   // Calculate all fees server-side
   const cleaningCents = cfg.cleaningFee;
   const petCents      = (clientPetFee > 0 && cfg.petFee) ? cfg.petFee : 0;
-  const subtotalCents = priceCents + cleaningCents + petCents;
+  const subtotalCents = priceCents + extraCents + cleaningCents + petCents;
   const taxCents      = cfg.taxRate ? Math.round(subtotalCents * cfg.taxRate / 100) : 0;
 
   const stripe  = Stripe(process.env.STRIPE_SECRET_KEY);
@@ -107,6 +113,17 @@ exports.handler = async (event) => {
       quantity: 1,
     },
   ];
+
+  if (extraCents > 0) {
+    lineItems.push({
+      price_data: {
+        currency: 'usd',
+        product_data: { name: 'Extra guests' },
+        unit_amount: extraCents,
+      },
+      quantity: 1,
+    });
+  }
 
   if (petCents > 0) {
     lineItems.push({
@@ -149,6 +166,7 @@ exports.handler = async (event) => {
         phone:              phone || '',
         nights:             String(nightCount),
         price_cents:        String(priceCents),
+        extra_guest_cents:  String(extraCents),
         cleaning_fee_cents: String(cleaningCents),
         pet_fee_cents:      String(petCents),
         tax_cents:          String(taxCents),
