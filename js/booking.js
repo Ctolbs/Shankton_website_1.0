@@ -126,6 +126,15 @@
       return !!(blockedCache[key] && blockedCache[key].has(toValue(date)));
     }
 
+    // Every night from check-in up to (not including) `date` is free.
+    // Lets a guest check out on the day another guest arrives.
+    function nightsClear(date) {
+      for (const d = new Date(checkinDate); d < date; d.setDate(d.getDate() + 1)) {
+        if (isBlocked(d)) return false;
+      }
+      return true;
+    }
+
     function openCalendar(startStage) {
       stage = startStage;
       if (startStage === 'checkout' && checkinDate) {
@@ -196,7 +205,8 @@
       for (let d = 1; d <= lastDay.getDate(); d++) {
         const date    = new Date(viewYear, viewMonth, d);
         const isPast  = date < tomorrow;
-        const isBlk   = !isPast && isBlocked(date);
+        const pickingOut = stage === 'checkout' && checkinDate && date > checkinDate;
+        const isBlk   = !isPast && (pickingOut ? !nightsClear(date) : isBlocked(date));
         const isCI    = checkinDate  && date.getTime() === checkinDate.getTime();
         const isCO    = checkoutDate && date.getTime() === checkoutDate.getTime();
 
@@ -244,6 +254,7 @@
           viewMonth += dx < 0 ? 1 : -1;
           if (viewMonth > 11) { viewMonth = 0; viewYear++; }
           if (viewMonth < 0)  { viewMonth = 11; viewYear--; }
+          fetchBlocked(viewYear, viewMonth);
           renderCal();
         }
       });
@@ -313,6 +324,7 @@
           if (date.getDate() >= lastOfMonth - 6) {
             viewMonth++;
             if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+            fetchBlocked(viewYear, viewMonth);
           }
           renderCal();
 
@@ -387,6 +399,7 @@
       const checkout = $('bc-checkout').value;
       if (!checkin || !checkout || checkin >= checkout) return;
 
+      showFormError('');
       const status = $('bc-status');
       status.textContent = 'Checking availability…';
       status.className   = 'bc-status checking';
@@ -411,7 +424,7 @@
           return;
         }
 
-        const fmt         = n => '$' + n.toLocaleString('en-US');
+        const fmt         = n => '$' + n.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });
         const avgNightly  = Math.round(data.price_dollars / data.nights);
         const cleaningDollars = cfg.cleaningFee / 100;
         const petCheck    = document.getElementById(pfx + 'bc-pet');
@@ -454,6 +467,19 @@
       }
     }
 
+    // Error line right under the Book button, where the guest is looking
+    function showFormError(msg) {
+      let el = document.getElementById(pfx + 'bc-form-error');
+      if (!el) {
+        el = document.createElement('p');
+        el.id = pfx + 'bc-form-error';
+        el.setAttribute('role', 'alert');
+        el.style.cssText = 'color:#b94040;font-size:13px;line-height:1.5;margin:10px 0 0;';
+        $('bc-btn').insertAdjacentElement('afterend', el);
+      }
+      el.textContent = msg;
+    }
+
     // ── Checkout button ──────────────────────────────────────────────────────
     $('bc-btn').addEventListener('click', async () => {
       const checkin   = $('bc-checkin').value;
@@ -469,19 +495,29 @@
         if (!firstName) $('bc-first').style.borderColor = '#b94040';
         if (!lastName)  $('bc-last').style.borderColor  = '#b94040';
         if (!emailOk)   $('bc-email').style.borderColor = '#b94040';
+        showFormError('Please add your first name, last name and a valid email.');
+        $(!firstName ? 'bc-first' : !lastName ? 'bc-last' : 'bc-email').focus();
         return;
       }
 
       const termsCheck = document.getElementById(pfx + 'bc-terms-check');
       if (termsCheck && !termsCheck.checked) {
         termsCheck.closest('label').style.color = '#b94040';
+        showFormError('Please tick the box to accept the cancellation policy and terms.');
         return;
       }
 
+      showFormError('');
       const btn = $('bc-btn');
       btn.textContent = 'Redirecting…';
       btn.disabled    = true;
 
+      // Backing out of Stripe brings the guest back with their dates still filled in
+      const cancelPath = (cfg.cancelPath || '/')
+        + `?checkin=${checkin}&checkout=${checkout}&guests=${guests}`
+        + (cfg.prefix ? `&unit=${cfg.prefix}` : '');
+
+      let reason = '';
       try {
         const res  = await fetch('/.netlify/functions/create-checkout', {
           method:  'POST',
@@ -489,7 +525,7 @@
           body:    JSON.stringify({
             property_id:        cfg.propertyId,
             property_name:      cfg.propertyName,
-            cancel_path:        cfg.cancelPath || '/',
+            cancel_path:        cancelPath,
             checkin, checkout, guests,
             first_name:         firstName,
             last_name:          lastName,
@@ -505,13 +541,18 @@
         if (data.url) {
           window.location.href = data.url;
         } else {
+          if (res.status === 409) reason = data.error || '';
           throw new Error('No checkout URL');
         }
       } catch {
         btn.textContent = 'Book Direct →';
         btn.disabled    = false;
-        $('bc-status').textContent = 'Something went wrong. Please try again or email contact@shankton.com';
+        const msg = reason
+          ? `Sorry, ${reason}. Please choose different dates.`
+          : 'Something went wrong. Please try again or email contact@shankton.com';
+        $('bc-status').textContent = msg;
         $('bc-status').className   = 'bc-status no';
+        showFormError(msg);
       }
     });
 
