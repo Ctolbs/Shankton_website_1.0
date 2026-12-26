@@ -12,8 +12,8 @@ Targets:
   - aggregateRating JSON-LD on each property's own page
   - rating/reviews in js/properties.js
 
-Any fetch/parse/sanity failure leaves that property untouched (exit 0),
-so a blocked request never writes bad numbers.
+Any fetch/parse/sanity failure leaves that property untouched, so a blocked
+request never writes bad numbers. If every property fails, the run exits 1.
 """
 import glob
 import json
@@ -48,8 +48,9 @@ def airbnb_stats(listing_id):
     req = urllib.request.Request(f'https://www.airbnb.com/rooms/{listing_id}',
                                  headers={'User-Agent': UA, 'Accept-Language': 'en-US'})
     html = urllib.request.urlopen(req, timeout=30).read().decode('utf-8', 'replace')
-    rating = re.search(r'"starRating":(\d\.\d+)', html)
-    count = re.search(r'"visibleReviewCount":"?(\d+)', html) or re.search(r'"reviewCount":(\d+)', html)
+    # Airbnb moved these into its JSON-LD block (ratingValue/ratingCount) in Dec 2026; keep the old keys as fallback
+    rating = re.search(r'"(?:ratingValue|starRating)":"?(\d(?:\.\d+)?)', html)
+    count = re.search(r'"(?:ratingCount|visibleReviewCount|reviewCount)":"?(\d+)', html)
     if not rating or not count:
         raise ValueError('rating/count not found in page')
     return f'{float(rating.group(1)):.2f}', count.group(1)
@@ -106,7 +107,8 @@ def main():
         print(f'{prop}: {rating} · {count} reviews')
 
     if not updates:
-        return 0
+        print('No property could be updated; failing so the run shows red')
+        return 1
 
     # Tagged spans in every page
     for path in glob.glob(os.path.join(ROOT, '**/*.html'), recursive=True):
