@@ -12,7 +12,7 @@ const PROPERTIES = {
     extraGuestFee: 2500,  // cents per guest per night, $5 under Airbnb
     image:        '/images/nica/harbour/hero.jpg',
     cleaningFee:  7500,   // cents
-    petFee:       6000,
+    petFee:       7500,   // $75 per stay, same as Hospitable
     taxRate:      15,     // percent — Nicaragua IVA
     taxLabel:     'Nicaragua IVA',
     // pricingPropertyId: same as propertyId (no separate pricing source)
@@ -25,7 +25,7 @@ const PROPERTIES = {
     extraGuestFee: 2500,  // cents per guest per night, $5 under Airbnb
     image:        '/images/nica/tower/hero.jpg',
     cleaningFee:  7500,
-    petFee:       6000,
+    petFee:       7500,   // $75 per stay, same as Hospitable
     taxRate:      15,
     taxLabel:     'Nicaragua IVA',
   },
